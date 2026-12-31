@@ -1,5 +1,7 @@
 import React from "react";
 import { Box, Flex, Separator, Stack, Text } from "@chakra-ui/react";
+import { useIncomeTransactions } from "../hooks/useIncomeTransactions";
+import { useExpenseTransactions } from "../hooks/useExpenseTransactions";
 
 type Transaction = {
   id: number;
@@ -11,16 +13,16 @@ type Transaction = {
 export const RecentIncomeTransactionList: React.FC<{
   maxTransactions: number;
 }> = ({ maxTransactions }) => {
-  const transactionList: Transaction[] = [
-    { id: 6, item: "ギフト", amount: 3000, date: "2025-09-28" },
-    { id: 5, item: "ボーナス", amount: 15000, date: "2025-09-25" },
-    { id: 4, item: "その他収入", amount: 1000, date: "2025-09-20" },
-    { id: 3, item: "投資利益", amount: 20000, date: "2025-09-15" },
-    { id: 2, item: "副業収入", amount: 5000, date: "2025-09-10" },
-    { id: 1, item: "給料", amount: 300000, date: "2025-09-01" },
-  ];
+  const { transactionList } = useIncomeTransactions();
 
-  const recentTransactions = transactionList.slice(0, maxTransactions);
+  if (!transactionList) {
+    return <Text>収入データがありません</Text>;
+  }
+
+  const recentTransactions = transactionList.transactions.slice(
+    0,
+    maxTransactions,
+  );
 
   return <TransactionList transactions={recentTransactions} />;
 };
@@ -28,16 +30,16 @@ export const RecentIncomeTransactionList: React.FC<{
 export const RecentExpenseTransactionList: React.FC<{
   maxTransactions: number;
 }> = ({ maxTransactions }) => {
-  const transactionList: Transaction[] = [
-    { id: 6, item: "外食", amount: -3000, date: "2025-09-28" },
-    { id: 5, item: "交通費", amount: -1200, date: "2025-09-25" },
-    { id: 4, item: "娯楽", amount: -4000, date: "2025-09-20" },
-    { id: 3, item: "日用品", amount: -3000, date: "2025-09-15" },
-    { id: 2, item: "光熱費", amount: -8000, date: "2025-09-10" },
-    { id: 1, item: "家賃", amount: -60000, date: "2025-09-01" },
-  ];
+  const { transactionList } = useExpenseTransactions();
 
-  const recentTransactions = transactionList.slice(0, maxTransactions);
+  if (!transactionList) {
+    return <Text>支出データがありません</Text>;
+  }
+
+  const recentTransactions = transactionList.transactions.slice(
+    0,
+    maxTransactions,
+  );
 
   return <TransactionList transactions={recentTransactions} />;
 };
